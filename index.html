@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf8f3" />
+    <title>crumb — find your next favorite bite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="crumb home"><span class="brand-mark">c</span>crumb<span class="brand-dot">.</span></a>
+      <nav aria-label="Main navigation">
+        <a class="nav-link active" href="#discover">Discover</a>
+        <a class="nav-link" href="#cafes">Cafes</a>
+      </nav>
+      <button class="saved-button" id="saved-toggle" type="button"><span aria-hidden="true">♡</span> Saved <span class="saved-count" id="saved-count">0</span></button>
+    </header>
+
+    <main>
+      <section class="hero" id="discover">
+        <div class="hero-copy">
+          <span class="eyebrow"><span class="eyebrow-spark">✳</span> GOOD FOOD, RIGHT AROUND THE CORNER</span>
+          <h1>Your next favorite<br />bite is <em>closer</em> than<br />you think.</h1>
+          <p>Find lovely local cafes serving exactly what you’re craving.</p>
+          <form class="search-panel" id="search-form">
+            <label class="search-field food-search">
+              <span class="field-icon" aria-hidden="true">⌕</span>
+              <span class="sr-only">Search food or cafe</span>
+              <input id="search-input" type="search" placeholder="Try “avocado toast” or “matcha”" />
+            </label>
+            <span class="search-divider" aria-hidden="true"></span>
+            <button class="location-button" id="location-button" type="button"><span aria-hidden="true">⌖</span><span id="location-label">Around me</span></button>
+            <button class="search-submit" type="submit">Find food <span aria-hidden="true">↗</span></button>
+          </form>
+          <div class="hero-note"><span class="note-icon">✦</span> The good stuff is always nearby</div>
+        </div>
+        <div class="hero-art" aria-label="A delicious brunch spread">
+          <div class="art-blob"></div>
+          <img class="hero-image" src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=1000&q=85" alt="Fresh brunch with toast, avocado and fruit" />
+          <div class="floating-card rating-card"><span class="rating-star">★</span><span><strong>4.9</strong><small>local favorite</small></span></div>
+          <div class="floating-card bite-card"><span class="bite-emoji">🥐</span><span><strong>Something tasty</strong><small>is just around the corner</small></span></div>
+          <span class="art-spark spark-one">✳</span><span class="art-spark spark-two">✦</span>
+        </div>
+      </section>
+
+      <section class="content-section" id="cafes">
+        <div class="section-heading">
+          <div><span class="eyebrow section-eyebrow">A LITTLE OF WHAT YOU FANCY</span><h2>What sounds good?</h2></div>
+          <button class="text-button" id="clear-filters" type="button">Clear filters <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="category-list" role="group" aria-label="Filter by food">
+          <button class="category active" data-category="All" type="button"><span>✦</span> Everything</button>
+          <button class="category" data-category="Coffee" type="button"><span>☕</span> Coffee</button>
+          <button class="category" data-category="Brunch" type="button"><span>🍳</span> Brunch</button>
+          <button class="category" data-category="Bakery" type="button"><span>🥐</span> Bakery</button>
+          <button class="category" data-category="Healthy" type="button"><span>🥑</span> Healthy</button>
+          <button class="category" data-category="Dessert" type="button"><span>🍰</span> Sweet treats</button>
+        </div>
+
+        <div class="results-heading">
+          <div><h3 id="results-title">Lovely spots nearby</h3><p id="results-subtitle">Handpicked cafes for your next little outing</p></div>
+          <label class="sort-control">Sort by <select id="sort-select" aria-label="Sort cafes"><option value="recommended">Recommended</option><option value="rating">Top rated</option><option value="distance">Closest</option></select></label>
+        </div>
+        <div class="cafe-grid" id="cafe-grid" aria-live="polite"></div>
+        <p class="demo-note" id="demo-note">Showing a sample of neighborhood favorites. Turn on location to explore what's around you.</p>
+      </section>
+    </main>
+    <footer><a class="brand footer-brand" href="#"><span class="brand-mark">c</span>crumb<span class="brand-dot">.</span></a><span>Made for the days you want something delicious.</span><a href="#discover">Back to top ↑</a></footer>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+    <script src="app.js"></script>
+  </body>
+</html>
